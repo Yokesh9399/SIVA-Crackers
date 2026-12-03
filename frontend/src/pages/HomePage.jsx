@@ -37,11 +37,11 @@ export default function HomePage() {
         }
       : undefined,
   });
-  const banners = useAsync(() => settingsService.getBanners(), []);
-  const categories = useAsync(() => categoryService.getAll(), []);
+  const banners = useAsync(() => settingsService.getBanners(), [], settingsService.peekBanners());
+  const categories = useAsync(() => categoryService.getAll(), [], categoryService.peekAll());
   const featured = useAsync(() => productService.getFeatured(8), []);
   const newArrivals = useAsync(() => productService.getNewArrivals(8), []);
-  const brands = useAsync(() => brandService.getAll(), []);
+  const brands = useAsync(() => brandService.getAll(), [], brandService.peekAll());
 
   useEffect(() => {
     document.title = 'SIVA Crackers | Crackers shop in Eachanari, Coimbatore';
@@ -52,35 +52,42 @@ export default function HomePage() {
       <HeroCarousel banners={banners.data} loading={banners.loading} />
       <QuickTiles />
 
-      <CategoryGrid
-        categories={categories.data}
-        loading={categories.loading}
-        error={categories.error}
-        onRetry={categories.retry}
-      />
+      {/* Sections below the first screen are drawn when they come near it (render-later, see index.css). */}
+      <div className="render-later [--render-later-size:40rem]">
+        <CategoryGrid
+          categories={categories.data}
+          loading={categories.loading}
+          error={categories.error}
+          onRetry={categories.retry}
+        />
+      </div>
 
-      <ProductRow
-        className="bg-white"
-        eyebrow="Handpicked"
-        title="Featured products"
-        subtitle="Popular picks for this festive season."
-        actionTo="/products"
-        products={featured.data}
-        loading={featured.loading}
-        error={featured.error}
-        onRetry={featured.retry}
-      />
+      <div className="render-later [--render-later-size:36rem]">
+        <ProductRow
+          className="bg-white"
+          eyebrow="Handpicked"
+          title="Featured products"
+          subtitle="Popular picks for this festive season."
+          actionTo="/products"
+          products={featured.data}
+          loading={featured.loading}
+          error={featured.error}
+          onRetry={featured.retry}
+        />
+      </div>
 
-      <ProductRow
-        eyebrow="Just added"
-        title="New arrivals"
-        subtitle="The latest additions to our catalogue."
-        actionTo="/products?sort=newest"
-        products={newArrivals.data}
-        loading={newArrivals.loading}
-        error={newArrivals.error}
-        onRetry={newArrivals.retry}
-      />
+      <div className="render-later [--render-later-size:36rem]">
+        <ProductRow
+          eyebrow="Just added"
+          title="New arrivals"
+          subtitle="The latest additions to our catalogue."
+          actionTo="/products?sort=newest"
+          products={newArrivals.data}
+          loading={newArrivals.loading}
+          error={newArrivals.error}
+          onRetry={newArrivals.retry}
+        />
+      </div>
 
       {settings?.priceDisclaimer && (
         <p className="container-page -mt-8 pb-10 text-xs text-slate-500">
@@ -88,10 +95,18 @@ export default function HomePage() {
         </p>
       )}
 
-      <BrandStrip brands={brands.data} loading={brands.loading} />
-      <AboutBlock />
-      <SafetyBlock />
-      <ContactBlock />
+      <div className="render-later [--render-later-size:14rem]">
+        <BrandStrip brands={brands.data} loading={brands.loading} />
+      </div>
+      <div className="render-later">
+        <AboutBlock />
+      </div>
+      <div className="render-later">
+        <SafetyBlock />
+      </div>
+      <div className="render-later">
+        <ContactBlock />
+      </div>
     </>
   );
 }

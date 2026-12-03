@@ -6,7 +6,7 @@ import { categoryService } from '../services/catalogService.js';
 
 export default function CategoriesPage() {
   useDocumentTitle('Categories', { description: 'Fireworks by category at SIVA Crackers, Eachanari, Coimbatore: sparklers, flower pots, ground chakkars, rockets, aerial shots, gift boxes and more.' });
-  const categories = useAsync(() => categoryService.getAll(), []);
+  const categories = useAsync(() => categoryService.getAll(), [], categoryService.peekAll());
   return (
     <>
       <PageHeader

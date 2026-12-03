@@ -34,3 +34,10 @@
 ## For Phase 8
 
 Set `APP_PUBLIC_SITE_URL` (backend) and `VITE_SITE_URL` (frontend build) to the real domain; forward `/robots.txt` and `/sitemap.xml` to the backend; submit the sitemap in Google Search Console; configure real 404 responses for unknown paths if the host supports it.
+
+## Round 2 (3 Dec 2026, after the performance changes)
+
+- Lighthouse SEO **100** on Home, All products, Product details and Price list (mobile and desktop); admin pages stay `noindex, nofollow` (66 by design).
+- Public regression on the final build: **2306 / 2306** (titles, descriptions 40–220 characters, canonical on public pages, `noindex` on private ones, unique descriptions, every internal link resolves, 404 page).
+- The price list keeps its full text in the page (no deferred rendering there), so search engines and copy-paste see every product.
+- Faster pages help Google's page-experience signals; the real measurement is PageSpeed Insights on the live domain (Phase 8).

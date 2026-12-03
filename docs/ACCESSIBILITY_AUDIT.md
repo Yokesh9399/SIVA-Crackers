@@ -36,3 +36,11 @@ The brand orange `#F26A1B` is kept for decoration (dots, rings, focus outline, t
 ## Results
 
 Lighthouse accessibility before → after (final run 3 Dec 2026): Home 92 → **100**, All products 94 → **100**, Product details 96 → **100**, Price list 96 → **100**, Admin login 95 → **100**, logged-in admin dashboard **100** (mobile and desktop). See [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md).
+
+### Round 2 (3 Dec 2026, after the performance changes)
+
+- Lighthouse accessibility **100** on Home, All products, Product details and Price list (mobile, 3 runs each, and desktop) and on **14 logged-in admin pages** (dashboard, products, new product, billing, bills, inventory, stock history, customers, expenses, reports, staff, settings, content, plus the admin login logged out).
+- Real keyboard input at 390 px: "Open menu" → focus moves to "Close menu"; Shift+Tab stays inside the menu; Escape closes it and returns focus to "Open menu"; the menu's Categories and Brands tabs list all 12 / 8 entries.
+- The homepage sections that now use `content-visibility: auto` stay in the accessibility tree (Chrome keeps skipped content available to assistive technology and find-in-page) and print in full; the price list does **not** use it, so its full text can be copied.
+- The first hero slide no longer fades in; later slides still animate, and every animation is still switched off for `prefers-reduced-motion`.
+- Not done: testing with screen-reader software (NVDA, TalkBack) – recommended once on the deployed site.

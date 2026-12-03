@@ -9,22 +9,31 @@
       name="description"
       content="SIVA Crackers, Eachanari, Coimbatore – browse our fireworks catalogue and indicative prices. Purchases are made in person at our shop."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without blocking the first paint (text shows in the system font until they arrive) -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
-      onload="this.onload = null; this.rel = 'stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
-      />
-    </noscript>
+    <!-- Fonts are self-hosted (src/main.jsx); the build adds <link rel="preload"> for the main Latin files. -->
     <title>SIVA Crackers | Eachanari, Coimbatore</title>
+    <script>
+      // Performance (Phase 7): start the public reads every page needs while the app code is still downloading.
+      // src/services/publicCache.js uses each answer once; if one fails the app simply asks again.
+      // Public, read-only data only. Skipped in the admin, in mock mode and when the API is on another address.
+      (function () {
+        var mocks = '%VITE_USE_MOCKS%' === 'true';
+        var otherApi = '%VITE_API_URL%'.charAt(0) !== '%' && '%VITE_API_URL%' !== '' && '%VITE_API_URL%' !== '/api';
+        var path = window.location.pathname;
+        if (mocks || otherApi || path.indexOf('/admin') === 0 || !window.fetch) return;
+        var store = (window.__SIVA_PREFETCH__ = {});
+        var paths = ['/public/settings', '/public/categories', '/public/brands'];
+        if (path === '/') paths.push('/public/banners');
+        if (path === '/price-list') paths.push('/public/price-list');
+        paths.forEach(function (p) {
+          var request = fetch('/api' + p, { credentials: 'include', headers: { Accept: 'application/json' } }).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          });
+          request.catch(function () {}); // not an unhandled error if the app never uses it
+          store[p] = request;
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

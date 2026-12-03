@@ -25,7 +25,7 @@ export default function PriceListPage() {
   useDocumentTitle('Price List', { description: 'Category-wise fireworks price list at SIVA Crackers, Eachanari, Coimbatore. Indicative prices – please confirm at the shop. Printable.' });
   const { settings } = useSettings();
   const isDemo = useDemoMode();
-  const list = useAsync(() => productService.getPriceList(), []);
+  const list = useAsync(() => productService.getPriceList(), [], productService.peekPriceList());
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
 

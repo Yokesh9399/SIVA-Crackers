@@ -15,8 +15,8 @@ export default function MobileMenu({ open, onClose }) {
   const [tab, setTab] = useState('Menu');
   const panel = useRef(null);
   const closeButton = useRef(null);
-  const categories = useAsync(() => categoryService.getAll(), []);
-  const brands = useAsync(() => brandService.getAll(), []);
+  const categories = useAsync(() => categoryService.getAll(), [], categoryService.peekAll());
+  const brands = useAsync(() => brandService.getAll(), [], brandService.peekAll());
 
   // Focus moves into the menu, Tab stays inside, Escape closes, focus returns to the opener.
   useDialogFocus(open, panel, onClose, closeButton);

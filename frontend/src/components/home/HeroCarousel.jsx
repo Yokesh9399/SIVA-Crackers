@@ -16,9 +16,17 @@ const THEMES = {
 export default function HeroCarousel({ banners, loading }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // The first slide is shown at once (no fade-in), so the heading paints immediately; later slides animate.
+  const [moved, setMoved] = useState(false);
   const count = banners?.length ?? 0;
 
-  const go = useCallback((next) => setIndex((current) => (count ? (current + next + count) % count : 0)), [count]);
+  const go = useCallback(
+    (next) => {
+      setMoved(true);
+      setIndex((current) => (count ? (current + next + count) % count : 0));
+    },
+    [count],
+  );
 
   useEffect(() => {
     if (paused || count < 2) return undefined;
@@ -68,7 +76,7 @@ export default function HeroCarousel({ banners, loading }) {
               <FireworksBackdrop variant={i} />
               {/* Extra side padding on tablets/laptops keeps text clear of the prev/next arrows. */}
               <div className="container-page relative flex h-full flex-col justify-center pt-12 pb-28 sm:pt-16 sm:pb-32 md:px-16 2xl:px-8">
-                <div className={`max-w-2xl ${active ? 'animate-fade-up' : ''}`}>
+                <div className={`max-w-2xl ${active && moved ? 'animate-fade-up' : ''}`}>
                   <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold tracking-[0.15em] text-gold-300 uppercase">
                     {slide.eyebrow}
                   </p>
@@ -117,7 +125,10 @@ export default function HeroCarousel({ banners, loading }) {
               <button
                 key={slide.id}
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => {
+                  setMoved(true);
+                  setIndex(i);
+                }}
                 className="group grid h-6 min-w-6 place-items-center"
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={i === index}

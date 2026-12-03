@@ -1,4 +1,4 @@
-import apiClient from './apiClient.js';
+import { cachedGet, peekCached } from './publicCache.js';
 import { USE_MOCKS } from '../config/env.js';
 // Sample data is loaded only in mock mode, so it is left out of the real website build.
 const mockApi = () => import('../mocks/mockApi.js');
@@ -9,11 +9,13 @@ const mockApi = () => import('../mocks/mockApi.js');
 export const settingsService = {
   get() {
     if (USE_MOCKS) return mockApi().then((m) => m.getSettings());
-    return apiClient.get('/public/settings').then((r) => r.data);
+    return cachedGet('/public/settings');
   },
 
   getBanners() {
     if (USE_MOCKS) return mockApi().then((m) => m.getBanners());
-    return apiClient.get('/public/banners').then((r) => r.data);
+    return cachedGet('/public/banners');
   },
+  /** Banners if they have already arrived, otherwise undefined (for the first render). */
+  peekBanners: () => peekCached('/public/banners'),
 };

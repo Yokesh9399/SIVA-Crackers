@@ -5,8 +5,8 @@
    Usage: bg-navy-900, text-gold-400, bg-orange-500, font-display ...
 ---------------------------------------------------------------- */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Poppins', 'Inter', ui-sans-serif, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', 'Inter Variable', 'Inter', ui-sans-serif, sans-serif;
 
   --color-navy-950: #070e24;
   --color-navy-900: #0b1636;
@@ -70,6 +70,20 @@
 }
 
 /* Custom utilities (v4 requires @utility for classes that are reused with @apply) */
+/*
+ * Performance (Phase 7): long sections further down the page. The browser skips their style, layout and painting
+ * until they come near the screen, so the first screen appears sooner on phones. The content is still in the page
+ * (screen readers, search engines, find-in-page, printing). `auto` remembers the real height once shown, so the
+ * scrollbar stays steady; --render-later-size is the height estimate used before that.
+ */
+@utility render-later {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--render-later-size, 32rem);
+  @media print {
+    content-visibility: visible;
+  }
+}
+
 @utility container-page {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }

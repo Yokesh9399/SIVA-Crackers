@@ -70,14 +70,20 @@ Screenshots: [`docs/screenshots/phase3/`](docs/screenshots/phase3/)
 
 **Testing:** 185/185 backend tests (127 on MySQL), 65/65 frontend component tests, and a full browser verification of the logged-in admin (all roles, 5 screen widths) – see the [verification report](docs/PHASE_5_6_VERIFICATION.md). See [Phase 6 notes](docs/PHASE_6_NOTES.md) and the [API reference](docs/API.md).
 
+### Phase 7 – Testing and improvements
+- **Accessibility** (WCAG AA contrast, keyboard focus in the phone menu and filter sheet, touch targets, headings), **SEO** (per-page titles and descriptions, canonical and Open Graph tags, `robots.txt` and `sitemap.xml` from the live catalogue, `noindex` on private pages), **security and dependency audit** (npm audit and Maven/OSV scan: 0 known vulnerabilities)
+- **Mobile performance**: one request per API address, public data requested while the code downloads, self-hosted fonts (no Google Fonts), page code preloaded, no layout shift – Lighthouse mobile 91–94 on the main public pages (median of 3), desktop 100
+
+**Testing:** 188/188 backend tests (130 on MySQL), 82/82 frontend component tests, public browser regression 2306/2306 at 5 widths, admin regression (17 pages × 5 widths, full billing/stock workflow, role checks) – see the [Phase 7 test report](docs/PHASE_7_TEST_REPORT.md).
+
 > **Before going live:** legal pages are drafts that need review by the owner and a legal adviser, and the safety/first-aid content and emergency numbers should be checked against official sources (listed in the Phase 3 notes).
 
 ## Project structure
 
 | Folder | Contents | Status |
 |---|---|---|
-| `docs/` | Phase plans and notes, [API reference](docs/API.md), [Postman collection](docs/postman/) | Phases 0–6 |
-| `frontend/` | Public website and the admin dashboard (`src/admin/`, served at `/admin`) | Phases 1–6 |
+| `docs/` | Phase plans and notes, [API reference](docs/API.md), [Postman collection](docs/postman/) | Phases 0–7 |
+| `frontend/` | Public website and the admin dashboard (`src/admin/`, served at `/admin`) | Phases 1–7 |
 | `backend/` | REST API (Spring Boot 4.1 + MySQL) | Phases 4–6; see [backend/README.md](backend/README.md) |
 
 ## Run the website
@@ -102,4 +108,5 @@ The site reads everything from the Spring Boot API: start the backend first (`ba
 - [Phase 5 – Notes](docs/PHASE_5_NOTES.md), [Implementation reference](docs/PHASE_5_IMPLEMENTATION.md)
 - [Phase 6 – Notes](docs/PHASE_6_NOTES.md)
 - [Phase 5 & 6 – Browser verification report](docs/PHASE_5_6_VERIFICATION.md)
+- [Phase 7 – Notes](docs/PHASE_7_NOTES.md), [Test report](docs/PHASE_7_TEST_REPORT.md), audits: [security](docs/SECURITY_AUDIT.md), [performance](docs/PERFORMANCE_AUDIT.md), [accessibility](docs/ACCESSIBILITY_AUDIT.md), [SEO](docs/SEO_AUDIT.md)
 - [API reference](docs/API.md) and [Postman collection](docs/postman/)

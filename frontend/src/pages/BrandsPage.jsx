@@ -13,7 +13,7 @@ import { brandService } from '../services/catalogService.js';
 /** /brands – every brand once (no duplicates), linking to its products. */
 export default function BrandsPage() {
   useDocumentTitle('Brands', { description: 'Fireworks brands available at SIVA Crackers, Eachanari, Coimbatore. Browse each brand’s products and indicative prices.' });
-  const brands = useAsync(() => brandService.getAll(), []);
+  const brands = useAsync(() => brandService.getAll(), [], brandService.peekAll());
 
   return (
     <>

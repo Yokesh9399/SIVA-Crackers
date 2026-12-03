@@ -1,4 +1,5 @@
 import apiClient from './apiClient.js';
+import { cachedGet, peekCached } from './publicCache.js';
 import { USE_MOCKS } from '../config/env.js';
 // Sample data is loaded only in mock mode, so it is left out of the real website build.
 const mockApi = () => import('../mocks/mockApi.js');
@@ -54,8 +55,10 @@ export const productService = {
   /** [{ category, products[] }] for the Price List page. */
   getPriceList() {
     if (USE_MOCKS) return mockApi().then((m) => m.getPriceList());
-    return apiClient.get('/public/price-list').then((r) => r.data);
+    return cachedGet('/public/price-list'); // may already be loading (index.html)
   },
+  /** Price list if it has already arrived, otherwise undefined (for the first render). */
+  peekPriceList: () => peekCached('/public/price-list'),
 
   /** { min, max } indicative price across the catalogue, used as price filter hints. */
   getPriceRange() {

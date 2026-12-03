@@ -29,15 +29,29 @@ Scope: Spring Boot backend, React frontend, MySQL schema, dependencies. Method: 
 
 | Check | Result |
 |---|---|
-| `npm audit` (frontend) | **0 vulnerabilities** (27 Nov 2026). Re-checked 3 Dec 2026: a new advisory for `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, critical, command injection on Windows) – used only by ESLint (development), not in the website build; updated to 7.1.2 with `npm audit fix` (lock file only) → **0 vulnerabilities**, tests/lint/build pass |
+| `npm audit` (frontend) | **0 vulnerabilities** (27 Nov 2026). Re-checked 3 Dec 2026: a new advisory for `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, critical, command injection on Windows) – used only by ESLint (development), not in the website build; updated to 7.1.2 with `npm audit fix` (lock file only) → **0 vulnerabilities**, tests/lint/build pass. Round 2 (3 Dec, after adding `@fontsource-variable/inter` 5.3.0 and `@fontsource/poppins` 5.3.0 – font files only, SIL OFL 1.1, no code): **0 vulnerabilities** (`npm audit` and `npm audit --omit=dev`) |
 | npm updates available | patch/minor only (lucide-react 1.81, react-router-dom 7.18.7, vite 8.4, vitest 5.1.2) – not required; can be applied with a test run |
 | Maven updates available | Spring Boot 4.1.3 → 4.2.0 (minor), OpenPDF 2.4 → 3.0 (major, package changes), Flyway 12 → 13 (major) – **not upgraded**: no known vulnerability points at the current versions and the major upgrades need code/compatibility work |
-| Maven known-vulnerability (CVE) scan | **0 known vulnerabilities** (3 Dec 2026): all 143 resolved dependencies (`mvn dependency:list`, every scope) checked against the OSV database (osv.dev, which includes GitHub advisories and NVD CVEs). Control check: the same scan flags `log4j-core` 2.14.1 with CVE-2021-44228, so the method detects real issues. Repeat before go-live (Phase 8) and keep Dependabot on |
+| Maven known-vulnerability (CVE) scan | **0 known vulnerabilities** (3 Dec 2026): all 143 resolved dependencies (`mvn dependency:list`, every scope) checked against the OSV database (osv.dev, which includes GitHub advisories and NVD CVEs). Control check: the same scan flags `log4j-core` 2.14.1 with CVE-2021-44228, so the method detects real issues. Repeated 3 Dec 2026 (round 2; backend dependencies unchanged): **0**. Repeat before go-live (Phase 8) and keep Dependabot on |
+
+## Round 2 checks (3 Dec 2026, after the performance changes)
+
+| Area | Result |
+|---|---|
+| Frontend bundle | no secrets, passwords, keys or test accounts in `dist/` (pattern scan); no `VITE_*` values embedded except the API base `/api` |
+| Unsafe HTML | no `dangerouslySetInnerHTML`, `innerHTML =`, `eval` or `new Function` in `src/` |
+| External links | the only external `target="_blank"` link (WhatsApp) has `rel="noopener noreferrer"`; the two admin links open the site's own pages |
+| Login state | no tokens in `localStorage` / `sessionStorage` (only the browser-only estimate list); session cookie HttpOnly |
+| New shared cache | holds **public, read-only** answers only (settings, categories, brands, banners, price list); never account, admin, stock-quantity or bill data; emptied after any change made through the API |
+| Early requests in `index.html` | public `GET`s only, skipped on `/admin`, in mock mode and when the API is on another address |
+| Third parties | fonts now served from the website – visitors' browsers no longer contact Google Fonts |
+| Roles (live, test database) | CASHIER: products / staff / settings / reports / expenses / activity log **403**, void bill **403**, create staff **403**; deactivation ends the open session (**401**); SVG upload refused (400); logout → admin API 401 |
+| Backend controls (code + tests) | BCrypt passwords; login lockout (`LoginAttemptService`, 5 attempts / 15 min); CSRF; `include-message` / `include-stacktrace: never`; CORS closed by default; secure, SameSite=Strict session cookie – covered by `AuthApiIT`, `CsrfFlowIT`, `StaffApiIT`, `AdminApiIT`, `BillingApiIT`, `BusinessApiIT` |
 
 ## Recommendations for deployment (Phase 8)
 
 1. HTTPS only, `APP_COOKIE_SECURE=true`, HSTS at the web server.
-2. A Content-Security-Policy for the website HTML (set by the web host; Google Fonts and the Google Maps embed must be allowed).
+2. A Content-Security-Policy for the website HTML (set by the web host). Fonts are self-hosted since round 2 (no Google Fonts origin needed); the Google Maps embed must be allowed (`frame-src`); the two small inline scripts in `index.html` (early public requests, page-code preload) must be allowed by hash.
 3. Forward `/api`, `/uploads`, `/robots.txt` and `/sitemap.xml` to the backend; keep the backend port private.
 4. Remove `BOOTSTRAP_OWNER_*` after the owner account is created; strong unique `JWT_SECRET`; database user with least privilege.
 5. Back up the database and `APP_UPLOAD_DIR`.

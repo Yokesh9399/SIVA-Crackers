@@ -14,7 +14,7 @@ function FooterHeading({ children }) {
 
 export default function Footer() {
   const { settings } = useSettings();
-  const { data: categories } = useAsync(() => categoryService.getAll(), []);
+  const { data: categories } = useAsync(() => categoryService.getAll(), [], categoryService.peekAll());
   const year = new Date().getFullYear();
 
   return (

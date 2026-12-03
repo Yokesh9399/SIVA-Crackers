@@ -1,4 +1,5 @@
 // Decorative animated firework bursts and twinkling stars for the hero (pure SVG + CSS, no images).
+import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 
 const BURSTS = [
   [
@@ -50,6 +51,8 @@ function Burst({ size, color }) {
 
 export default function FireworksBackdrop({ variant = 0 }) {
   const bursts = BURSTS[variant % BURSTS.length];
+  // Bursts are hidden on small phones; not creating them there saves ~270 drawing elements on the first load.
+  const wide = useMediaQuery('(min-width: 640px)');
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* soft glow */}
@@ -57,17 +60,19 @@ export default function FireworksBackdrop({ variant = 0 }) {
       <div className="absolute -bottom-32 left-1/3 size-[22rem] rounded-full bg-orange-500/10 blur-3xl" />
 
       {/* bursts are hidden on small phones to keep the text readable */}
-      <div className="hidden sm:block">
-        {bursts.map((b) => (
-          <div
-            key={`${b.x}-${b.y}`}
-            className="absolute -translate-x-1/2 -translate-y-1/2 animate-burst"
-            style={{ left: b.x, top: b.y, animationDelay: b.delay }}
-          >
-            <Burst size={b.size} color={b.color} />
-          </div>
-        ))}
-      </div>
+      {wide && (
+        <div className="hidden sm:block">
+          {bursts.map((b) => (
+            <div
+              key={`${b.x}-${b.y}`}
+              className="absolute -translate-x-1/2 -translate-y-1/2 animate-burst"
+              style={{ left: b.x, top: b.y, animationDelay: b.delay }}
+            >
+              <Burst size={b.size} color={b.color} />
+            </div>
+          ))}
+        </div>
+      )}
 
       {STARS.map(([x, y], i) => (
         <span

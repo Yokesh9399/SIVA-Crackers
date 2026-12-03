@@ -52,6 +52,18 @@ Findings: low-contrast text (white on brand orange 3.1:1, orange links 4.0:1, gr
 - The loading boundary (`Suspense`) wrapped the whole site, so a first visit to any lazily loaded page showed only a spinner and then the header, notices, page and footer all at once (product details CLS 0.877 on desktop). The boundary is now inside `<main>` (`MainLayout`), the loader fills the screen (footer stays below the fold) and the homepage hero placeholder is as tall as the carousel. Test: `MainLayout.test.jsx`; cold-load CLS 0.877 → 0.048.
 - Also: gold section eyebrow on dark bands, darker "Out of stock" badge text, pagination "Previous" label, singular "1 product / item" everywhere.
 
+### Round 2 – mobile performance to target (3 Dec, after commit `be7b2c1`)
+Mobile performance was the one Phase 7 target still missed (75–83). Measured with the median of 3 Lighthouse runs, old and new builds in the same session: Home 81 → **94**, All products 76 → **91**, Product details 78 → **91**, Price list 85 → **92**, layout shift 0.14–0.17 → **0.000**, accessibility / best practices / SEO still 100. Causes found and fixed (details in [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md)):
+- **Duplicate API requests** (categories 3×, brands 2× per page) → shared cache for public reads (`services/publicCache.js`), cleared automatically after any change made through the API, so admin edits still show at once.
+- **Waterfall** – the main text's data was requested only after all JavaScript had run → `index.html` starts the public reads while the code downloads; the first paint waits (≤ 1 s) only for the shop settings and the homepage banners and renders data that is already there; first render as a React transition.
+- **Layout shift** from the notices and from Google Fonts → fonts self-hosted (Inter + Poppins, SIL OFL via `@fontsource`; Latin only; first-screen files preloaded); no request to Google any more.
+- Page code downloads together with the main code (`vite-route-preload.js` build plugin); first hero slide without fade-in; homepage sections below the first screen use `content-visibility: auto`; firework drawings not created on phones (they were hidden there).
+- **The demo-data notice was not removed or changed** – its data now simply arrives in time for the first paint.
+- New tests: `publicCache.test.js` (5), `useAsync.test.jsx` (3). A regression caught during the work (price list text incomplete with `content-visibility`) was fixed before release (P7-20).
+
+### Grid / list view decision
+The Phase 0 feature list mentions a "grid / list view toggle" for the catalogue, but it is **not** among the Phase 2 deliverables in the approved roadmap and was never requested in a phase brief. The catalogue's grid already adapts to every screen (1–4 columns), and the price list gives the compact list view of all products. **Recommendation: do not add it** (extra state, URL parameter and tests for little benefit). Recorded as optional / deferred, like customer favourites (Phase 4, decision D3); it can be added later on request.
+
 ## 3. Results
 
 - Tests, regression, issues and "not verified" items: [PHASE_7_TEST_REPORT.md](PHASE_7_TEST_REPORT.md)
@@ -64,3 +76,5 @@ Findings: low-contrast text (white on brand orange 3.1:1, orange links 4.0:1, gr
 | `APP_PUBLIC_SITE_URL` | backend `.env` (optional) | absolute URLs in robots.txt / sitemap.xml (e.g. `https://www.your-domain.example`) |
 | `VITE_SITE_URL` | frontend build (optional) | canonical and Open Graph URLs |
 | `/robots.txt`, `/sitemap.xml` proxy | `vite.config.js` (dev/preview); the production web server must forward them to the backend (Phase 8) | |
+| Early public requests | `index.html` inline script; used only when the API is on the same address (`VITE_API_URL` unset or `/api`) | if a Content-Security-Policy is added (Phase 8), allow the two inline scripts by hash |
+| Fonts | `src/fonts.css`, packages `@fontsource-variable/inter`, `@fontsource/poppins` (SIL OFL 1.1) | served from the website; nothing to configure |

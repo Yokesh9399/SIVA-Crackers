@@ -7,8 +7,8 @@ import { MemoryRouter } from 'react-router-dom';
 import MobileMenu from './MobileMenu.jsx';
 
 vi.mock('../../services/catalogService.js', () => ({
-  categoryService: { getAll: vi.fn().mockResolvedValue([]) },
-  brandService: { getAll: vi.fn().mockResolvedValue([]) },
+  categoryService: { getAll: vi.fn().mockResolvedValue([]), peekAll: () => undefined },
+  brandService: { getAll: vi.fn().mockResolvedValue([]), peekAll: () => undefined },
 }));
 
 function Harness() {

@@ -89,6 +89,7 @@ export async function runRegression({ width = 1440, quick = false } = {}) {
 
   const frame = makeFrame(width);
   const links = new Set();
+  const descriptions = new Map();
 
   async function visit(group, path, expect = {}) {
     const win = await load(frame, path);
@@ -101,12 +102,23 @@ export async function runRegression({ width = 1440, quick = false } = {}) {
     check(group, `${label} has h1`, h1, 'no h1');
     if (expect.h1) check(group, `${label} h1 = ${expect.h1}`, h1 === expect.h1, h1);
     check(group, `${label} title`, /SIVA Crackers/.test(doc.title), doc.title);
+    // Phase 7 SEO: every page has a description; public pages a canonical URL; private pages noindex
+    const desc = doc.querySelector('meta[name="description"]')?.content ?? '';
+    check(group, `${label} meta description`, desc.length >= 40 && desc.length <= 220, desc.length);
+    const privatePage = /^\/(estimate|login|register|account)$/.test(path.split('?')[0]) || expect.notFound;
+    const robots = doc.querySelector('meta[name="robots"]')?.content ?? '';
+    const canonical = doc.querySelector('link[rel="canonical"]')?.href ?? '';
+    if (privatePage) check(group, `${label} noindex`, /noindex/.test(robots) && !canonical, robots || 'missing');
+    else check(group, `${label} canonical`, canonical === win.location.origin + finalPath && !/noindex/.test(robots), canonical);
+    descriptions.set(path.split('?')[0], desc);
     check(group, `${label} no error state`, !/Something went wrong|Unable to reach the server/.test(text), 'error text shown');
     check(group, `${label} no horizontal overflow`, doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1,
       `${doc.documentElement.scrollWidth} > ${doc.documentElement.clientWidth}`);
     const broken = [...doc.images].filter((img) => img.complete && img.naturalWidth === 0 && img.src).map((i) => i.src);
     check(group, `${label} no broken images`, broken.length === 0, broken.join(', '));
-    check(group, `${label} demo notice`, /Demonstration data/.test(text) === Boolean(settings.demoMode), 'demo notice mismatch');
+    // The demo notice appears after its own API call: give it up to 2 s before judging
+    for (let t = 0; settings.demoMode && !/Demonstration data/.test(doc.body.innerText) && t < 20; t++) await sleep(100);
+    check(group, `${label} demo notice`, /Demonstration data/.test(doc.body.innerText) === Boolean(settings.demoMode), 'demo notice mismatch');
     const forbidden = [...doc.querySelectorAll('button, a, input[type=submit]')]
       .map((el) => el.textContent || el.value)
       .filter((t) => FORBIDDEN_UI.test(t));
@@ -165,12 +177,16 @@ export async function runRegression({ width = 1440, quick = false } = {}) {
     }
 
     // ---- 4. not found and protected routes
-    const nf = await visit('routing', '/products/this-does-not-exist', { path: '/products/this-does-not-exist' });
+    const nf = await visit('routing', '/products/this-does-not-exist', { path: '/products/this-does-not-exist', notFound: true });
     check('routing', 'unknown product → not found', /not found|fizzled|no longer/i.test(nf.text), 'no not-found message');
-    await visit('routing', '/no-such-page', { h1: 'This page fizzled out' });
+    await visit('routing', '/no-such-page', { h1: 'This page fizzled out', notFound: true });
     await visit('routing', '/account', { path: '/login', h1: 'Login' });
 
-    // ---- 5. internal links found on all visited pages
+    // ---- 5. each public page has its own description
+    const publicDescs = [...descriptions].filter(([p]) => ['/products', '/categories', '/brands', '/price-list', '/about', '/contact', '/safety'].includes(p));
+    check('seo', 'public pages have different descriptions', new Set(publicDescs.map(([, d]) => d)).size === publicDescs.length, publicDescs.length);
+
+    // ---- 6. internal links found on all visited pages
     const bad = [...links].filter((href) => !knownLink(href, data));
     check('links', `${links.size} internal links resolve`, bad.length === 0, bad.join(', '));
   } finally {

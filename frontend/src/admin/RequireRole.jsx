@@ -9,7 +9,7 @@ export default function RequireRole({ roles }) {
   if (roles.includes(user?.role)) return <Outlet />;
   return (
     <div className="admin-card mx-auto max-w-lg p-8 text-center">
-      <ShieldAlert className="mx-auto size-10 text-orange-500" aria-hidden="true" />
+      <ShieldAlert className="mx-auto size-10 text-orange-600" aria-hidden="true" />
       <h1 className="mt-4 text-xl font-bold">This page is not available for your role</h1>
       <p className="mt-2 text-sm text-slate-600">
         You are logged in as {ROLE_LABELS[user?.role] ?? 'staff'}. Ask the shop owner if you need access.

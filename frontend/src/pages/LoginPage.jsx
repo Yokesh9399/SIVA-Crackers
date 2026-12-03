@@ -10,7 +10,7 @@ import { safeReturnPath } from '../utils/authValidation.js';
 
 /** /login – customer login with email or mobile number. */
 export default function LoginPage() {
-  useDocumentTitle('Login');
+  useDocumentTitle('Login', { noindex: true });
   const { status, login, sessionExpired } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

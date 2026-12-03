@@ -47,7 +47,7 @@ export default function CategoryGrid({ categories, loading, error, onRetry, show
                 <CategoryPicture category={category} className="aspect-square w-full transition duration-500 group-hover:scale-110" />
               </div>
               <h3 className="mt-2.5 text-xs leading-tight font-semibold text-navy-900 sm:text-sm">{category.name}</h3>
-              <p className="mt-0.5 text-[0.7rem] text-slate-500">{category.productCount} products</p>
+              <p className="mt-0.5 text-[0.7rem] text-slate-500">{category.productCount} {category.productCount === 1 ? 'product' : 'products'}</p>
             </Link>
           </Reveal>
         ))}

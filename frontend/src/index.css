@@ -19,8 +19,13 @@
   --color-gold-500: #e0a20b;
 
   --color-orange-400: #f8853f;
-  --color-orange-500: #f26a1b;
-  --color-orange-600: #d9560c;
+  --color-orange-500: #f26a1b; /* brand colour: decoration, rings, dots (not for text) */
+  /* Text, links and filled buttons with white text: at least 4.5:1 contrast (WCAG AA) on white and cream */
+  --color-orange-600: #c04a0c;
+  --color-orange-700: #a33f0a;
+
+  /* Grey for secondary text: Tailwind's slate-400 (2.6:1 on white) is darkened to meet 4.5:1 */
+  --color-slate-400: #64748b;
 
   --color-cream: #fff8ec;
 
@@ -75,7 +80,7 @@
 
 @layer components {
   .btn-primary {
-    @apply btn bg-orange-500 text-white shadow-md shadow-orange-500/25 hover:bg-orange-600 active:scale-[0.98];
+    @apply btn bg-orange-600 text-white shadow-md shadow-orange-500/25 hover:bg-orange-700 active:scale-[0.98];
   }
   .btn-gold {
     @apply btn bg-gold-400 text-navy-900 hover:bg-gold-300 active:scale-[0.98];

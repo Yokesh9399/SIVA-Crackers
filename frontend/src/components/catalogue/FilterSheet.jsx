@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useRef } from 'react';
+import { useDialogFocus } from '../../hooks/useDialogFocus.js';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
@@ -8,17 +9,10 @@ import { X } from 'lucide-react';
  * Rendered in a portal so the sticky header cannot clip it.
  */
 export default function FilterSheet({ open, onClose, onClearAll, resultCount, activeCount, children }) {
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = previous;
-    };
-  }, [open, onClose]);
+  const panel = useRef(null);
+  const closeButton = useRef(null);
+  // Focus moves into the sheet, Tab stays inside, Escape closes, focus returns to the Filters button.
+  useDialogFocus(open, panel, onClose, closeButton);
 
   return createPortal(
     <div className={`fixed inset-0 z-50 lg:hidden ${open ? '' : 'pointer-events-none'}`} inert={!open}>
@@ -27,6 +21,7 @@ export default function FilterSheet({ open, onClose, onClearAll, resultCount, ac
         onClick={onClose}
       />
       <div
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label="Filter products"
@@ -36,8 +31,8 @@ export default function FilterSheet({ open, onClose, onClearAll, resultCount, ac
       >
         <div className="relative flex items-center justify-between border-b border-slate-200 px-5 pt-6 pb-4">
           <span className="absolute top-2.5 left-1/2 h-1.5 w-12 -translate-x-1/2 rounded-full bg-slate-300" aria-hidden="true" />
-          <h2 className="text-lg font-bold">Filters {activeCount > 0 && <span className="text-orange-500">({activeCount})</span>}</h2>
-          <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-slate-200" aria-label="Close filters">
+          <h2 className="text-lg font-bold">Filters {activeCount > 0 && <span className="text-orange-600">({activeCount})</span>}</h2>
+          <button ref={closeButton} type="button" onClick={onClose} className="rounded-full p-2 hover:bg-slate-200" aria-label="Close filters">
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>

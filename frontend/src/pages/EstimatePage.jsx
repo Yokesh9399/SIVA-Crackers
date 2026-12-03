@@ -19,7 +19,7 @@ const NOT_AN_ORDER =
 
 /** /estimate – browser-only, printable planning list. */
 export default function EstimatePage() {
-  useDocumentTitle('My Estimate List');
+  useDocumentTitle('My Estimate List', { noindex: true });
   const { items, setQty, remove, clear } = useEstimate();
   const [confirmClear, setConfirmClear] = useState(false);
   const slugs = items.map((i) => i.slug);
@@ -106,7 +106,7 @@ export default function EstimatePage() {
                 <span className="text-sm">
                   Indicative total
                   <span className="block text-xs text-white/60">
-                    {rows.length} products · {totalUnits} units
+                    {rows.length} {rows.length === 1 ? 'product' : 'products'} · {totalUnits} {totalUnits === 1 ? 'unit' : 'units'}
                   </span>
                 </span>
                 <span className="font-display text-2xl font-extrabold text-gold-400">{formatCurrency(totalPrice)}*</span>

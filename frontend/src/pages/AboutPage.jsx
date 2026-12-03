@@ -13,13 +13,13 @@ const HIGHLIGHT_ICONS = [HeartHandshake, Search, ShieldCheck, Store];
 const BRAND_COLOURS = [
   { name: 'Night navy', className: 'bg-navy-900', hex: '#0B1636', text: 'text-white' },
   { name: 'Festive gold', className: 'bg-gold-400', hex: '#F5B921', text: 'text-navy-900' },
-  { name: 'Spark orange', className: 'bg-orange-500', hex: '#F26A1B', text: 'text-white' },
+  { name: 'Spark orange', className: 'bg-orange-500', hex: '#F26A1B', text: 'text-navy-950' },
   { name: 'Diya cream', className: 'bg-cream ring-1 ring-slate-200', hex: '#FFF8EC', text: 'text-navy-900' },
 ];
 
 /** /about – business introduction. Only facts provided by the owner are shown. */
 export default function AboutPage() {
-  useDocumentTitle('About Us');
+  useDocumentTitle('About Us', { description: 'About SIVA Crackers, a fireworks shop in Eachanari, Coimbatore. Browse online, buy in person at the shop.' });
   const { settings } = useSettings();
   const shopName = settings?.shopName ?? 'SIVA Crackers';
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal delay={100}>
-          <p className="text-xs font-semibold tracking-[0.2em] text-orange-500 uppercase">Who we are</p>
+          <p className="text-xs font-semibold tracking-[0.2em] text-orange-600 uppercase">Who we are</p>
           <h2 className="mt-2 text-3xl font-bold">Welcome to {shopName}</h2>
           <p className="mt-4 text-base leading-relaxed text-slate-700">{settings?.aboutText}</p>
 

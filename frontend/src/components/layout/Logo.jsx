@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 /** Original SIVA Crackers logo: a gold starburst mark plus the wordmark. */
 export default function Logo({ light = true, compact = false }) {
   return (
-    <Link to="/" className="group inline-flex min-w-0 items-center gap-2 sm:gap-2.5" aria-label="SIVA Crackers home">
+    <Link to="/" className="group inline-flex min-w-0 items-center gap-2 sm:gap-2.5">
       <svg viewBox="0 0 48 48" className="size-9 shrink-0 sm:size-10 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">
         <defs>
           <radialGradient id="logo-core" cx="50%" cy="50%" r="50%">
@@ -26,6 +26,7 @@ export default function Logo({ light = true, compact = false }) {
             Eachanari · Coimbatore
           </span>
         )}
+        <span className="sr-only"> – home</span>
       </span>
     </Link>
   );

@@ -4,7 +4,7 @@ import { SearchX } from 'lucide-react';
 export default function EmptyState({ title = 'No products found', message, actionLabel, onAction, children }) {
   return (
     <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-sm ring-1 ring-slate-200/70">
-      <span className="grid size-16 place-items-center rounded-2xl bg-gold-400/15 text-orange-500">
+      <span className="grid size-16 place-items-center rounded-2xl bg-gold-400/15 text-orange-600">
         <SearchX className="size-8" aria-hidden="true" />
       </span>
       <h2 className="mt-5 text-xl font-bold">{title}</h2>

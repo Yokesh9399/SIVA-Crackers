@@ -17,7 +17,7 @@ export default function Pagination({ page, totalPages, onChange }) {
         aria-label="Previous page"
       >
         <ChevronLeft className="size-4" aria-hidden="true" />
-        <span className="sr-only sm:not-sr-only">Prev</span>
+        <span className="sr-only sm:not-sr-only">Previous</span>
       </button>
 
       <ul className="flex items-center gap-1.5">

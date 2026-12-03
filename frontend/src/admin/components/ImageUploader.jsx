@@ -64,7 +64,7 @@ export default function ImageUploader({ label, folder, value, onChange, hint = '
           <AdminImage src={shown} alt={label} className="size-full" />
           {busy && (
             <span className="absolute inset-0 grid place-items-center bg-white/70">
-              <Loader2 className="size-6 animate-spin text-orange-500" aria-label="Uploading" />
+              <Loader2 className="size-6 animate-spin text-orange-600" aria-label="Uploading" />
             </span>
           )}
         </div>
@@ -150,7 +150,7 @@ export function ProductImagesField({ images, onChange, max = 6, error: fieldErro
           <li className="flex items-center gap-3 rounded-xl p-2 ring-1 ring-slate-200">
             <span className="relative size-20 overflow-hidden rounded-lg">
               {preview && <img src={preview} alt="" className="size-full object-cover opacity-60" />}
-              <Loader2 className="absolute inset-0 m-auto size-6 animate-spin text-orange-500" aria-hidden="true" />
+              <Loader2 className="absolute inset-0 m-auto size-6 animate-spin text-orange-600" aria-hidden="true" />
             </span>
             <span className="text-sm text-slate-600" role="status">Uploading…</span>
           </li>

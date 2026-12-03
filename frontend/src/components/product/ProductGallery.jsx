@@ -80,7 +80,7 @@ export default function ProductGallery({ product, discount }) {
           <Slide slide={slides[index]} product={product} className="aspect-square w-full transition duration-500 group-hover:scale-[1.03]" />
         </button>
         {discount && (
-          <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-orange-500 px-3 py-1.5 text-xs font-bold text-white shadow">
+          <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-orange-600 px-3 py-1.5 text-xs font-bold text-white shadow">
             {discount}% off MRP
           </span>
         )}

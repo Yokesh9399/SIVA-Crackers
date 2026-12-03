@@ -47,7 +47,7 @@ export default function FilterPanel({ filters, categories, brands, priceRange, u
                     <span
                       aria-hidden="true"
                       className={`grid size-4.5 shrink-0 place-items-center rounded border transition peer-focus-visible:ring-2 peer-focus-visible:ring-orange-500 ${
-                        checked ? 'border-orange-500 bg-orange-500 text-white' : 'border-slate-300 bg-white'
+                        checked ? 'border-orange-500 bg-orange-600 text-white' : 'border-slate-300 bg-white'
                       }`}
                     >
                       {checked && <Check className="size-3" strokeWidth={3} />}

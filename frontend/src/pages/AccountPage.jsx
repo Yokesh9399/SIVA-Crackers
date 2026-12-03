@@ -106,7 +106,7 @@ function PasswordForm({ onChanged }) {
 
 /** /account – the logged-in customer's details, password and logout. */
 export default function AccountPage() {
-  useDocumentTitle('My Account');
+  useDocumentTitle('My Account', { noindex: true });
   const { user, setUser, logout } = useAuth();
   const navigate = useNavigate();
   const [leaving, setLeaving] = useState(false);

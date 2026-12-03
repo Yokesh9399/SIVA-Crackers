@@ -14,7 +14,7 @@ export default function CategoryProductsPage() {
   const { slug } = useParams();
   const categories = useAsync(() => categoryService.getAll(), []);
   const category = categories.data?.find((c) => c.slug === slug);
-  useDocumentTitle(category?.name);
+  useDocumentTitle(category?.name, { description: category ? `${category.name} at SIVA Crackers, Eachanari, Coimbatore – browse products and indicative prices. Purchases are made in person at the shop.` : undefined });
 
   if (categories.loading && !categories.data) return <PageLoader />;
   if (categories.error) return <ErrorState message="Could not load this category." onRetry={categories.retry} />;

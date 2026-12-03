@@ -67,12 +67,12 @@ export default function Header() {
             to="/estimate"
             className="relative hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white sm:inline-flex"
             title="My Estimate List (for your reference only)"
-            aria-label={`My Estimate List${estimateCount ? `, ${estimateCount} items` : ''}`}
+            aria-label={`My Estimate List${estimateCount ? `, ${estimateCount} ${estimateCount === 1 ? 'item' : 'items'}` : ''}`}
           >
             <ClipboardList className="size-5" aria-hidden="true" />
             <span className="hidden xl:inline">Estimate</span>
             {estimateCount > 0 && (
-              <span className="absolute top-0.5 left-6 grid size-4.5 place-items-center rounded-full bg-orange-500 text-[0.6rem] font-bold text-white xl:static xl:size-5">
+              <span className="absolute top-0.5 left-6 grid size-4.5 place-items-center rounded-full bg-orange-600 text-[0.6rem] font-bold text-white xl:static xl:size-5">
                 {estimateCount}
               </span>
             )}

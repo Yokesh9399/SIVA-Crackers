@@ -9,7 +9,7 @@ const ICONS = { ClipboardCheck, Users, Flame, Droplets, Shirt, HeartHandshake };
 
 /** /safety – detailed fireworks safety guidelines. */
 export default function SafetyPage() {
-  useDocumentTitle('Safety Guidelines');
+  useDocumentTitle('Safety Guidelines', { description: 'Simple fireworks safety guidelines for a happy, accident-free celebration – before, during and after lighting crackers.' });
 
   return (
     <>

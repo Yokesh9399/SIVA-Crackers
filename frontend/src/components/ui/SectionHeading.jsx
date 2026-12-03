@@ -8,7 +8,7 @@ export default function SectionHeading({ eyebrow, title, subtitle, actionLabel, 
     <div className={`mb-8 flex flex-col gap-4 ${centered ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between'}`}>
       <div className={centered ? 'max-w-2xl' : 'max-w-3xl'}>
         {eyebrow && (
-          <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-orange-500 uppercase">{eyebrow}</p>
+          <p className={`mb-2 text-xs font-semibold tracking-[0.2em] uppercase ${dark ? 'text-gold-400' : 'text-orange-600'}`}>{eyebrow}</p>
         )}
         <h2 className={`text-2xl font-bold sm:text-3xl ${dark ? 'text-white' : 'text-navy-900'}`}>{title}</h2>
         {subtitle && <p className={`mt-2 text-sm sm:text-base ${dark ? 'text-white/70' : 'text-slate-600'}`}>{subtitle}</p>}

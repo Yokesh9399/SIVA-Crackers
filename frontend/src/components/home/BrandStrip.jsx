@@ -16,7 +16,7 @@ function BrandCard({ brand, hiddenCopy = false }) {
       <span className="min-w-0">
         <span className="block truncate font-display text-sm font-semibold text-white">{brand.name}</span>
         <span className="mt-0.5 flex items-center gap-2 text-xs text-white/60">
-          {brand.productCount} products <DemoTag show={brand.isDemo} dark />
+          {brand.productCount} {brand.productCount === 1 ? 'product' : 'products'} <DemoTag show={brand.isDemo} dark />
         </span>
       </span>
     </Link>

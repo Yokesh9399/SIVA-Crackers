@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import AnnouncementBar from '../components/layout/AnnouncementBar.jsx';
 import Header from '../components/layout/Header.jsx';
 import LegalNotice from '../components/layout/LegalNotice.jsx';
 import DemoDataNotice from '../components/layout/DemoDataNotice.jsx';
 import Footer from '../components/layout/Footer.jsx';
+import PageLoader from '../components/ui/PageLoader.jsx';
 
 /** Shared page frame: announcement bar, header, page content, legal notice, footer. */
 export default function MainLayout() {
@@ -29,7 +30,11 @@ export default function MainLayout() {
         <DemoDataNotice />
       </div>
       <main id="main" className="flex-1">
-        <Outlet />
+        {/* While a page's code downloads, only this area shows the spinner – the header and footer stay put,
+            so the page does not jump when it arrives (Phase 7: layout shift on first visits). */}
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
       <div className="print:hidden">
         <LegalNotice />

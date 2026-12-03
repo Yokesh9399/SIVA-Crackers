@@ -9,7 +9,7 @@ import { LEGAL_PAGES, LEGAL_REVIEW_NOTE } from '../content/legalPages.js';
 export default function LegalPage() {
   const { slug } = useParams();
   const page = LEGAL_PAGES[slug];
-  useDocumentTitle(page?.title);
+  useDocumentTitle(page?.title, { description: page ? `${page.title} of the SIVA Crackers website (Eachanari, Coimbatore).` : undefined });
   if (!page) return <NotFoundPage />;
 
   return (

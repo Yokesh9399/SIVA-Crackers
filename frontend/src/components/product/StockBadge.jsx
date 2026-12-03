@@ -1,7 +1,7 @@
 const STYLES = {
   IN_STOCK: { label: 'In stock', className: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
   LOW_STOCK: { label: 'Few left', className: 'bg-amber-50 text-amber-700 ring-amber-200' },
-  OUT_OF_STOCK: { label: 'Out of stock', className: 'bg-slate-100 text-slate-500 ring-slate-200' },
+  OUT_OF_STOCK: { label: 'Out of stock', className: 'bg-slate-100 text-slate-700 ring-slate-200' },
 };
 
 /** Small pill showing stock availability at the shop. */

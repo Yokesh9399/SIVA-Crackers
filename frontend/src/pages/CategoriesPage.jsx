@@ -5,7 +5,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { categoryService } from '../services/catalogService.js';
 
 export default function CategoriesPage() {
-  useDocumentTitle('Categories');
+  useDocumentTitle('Categories', { description: 'Fireworks by category at SIVA Crackers, Eachanari, Coimbatore: sparklers, flower pots, ground chakkars, rockets, aerial shots, gift boxes and more.' });
   const categories = useAsync(() => categoryService.getAll(), []);
   return (
     <>

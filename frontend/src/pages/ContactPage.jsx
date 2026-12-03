@@ -11,7 +11,7 @@ import { useSettings } from '../hooks/useSettings.js';
  * show "To be updated" until the owner provides them.
  */
 export default function ContactPage() {
-  useDocumentTitle('Contact Us');
+  useDocumentTitle('Contact Us', { description: 'How to reach SIVA Crackers in Eachanari, Coimbatore – shop location and contact details.' });
   const { settings } = useSettings();
 
   return (

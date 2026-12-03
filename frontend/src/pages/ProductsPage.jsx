@@ -3,7 +3,7 @@ import CatalogueView from '../components/catalogue/CatalogueView.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 export default function ProductsPage() {
-  useDocumentTitle('All Products');
+  useDocumentTitle('All Products', { description: 'Browse the full fireworks catalogue at SIVA Crackers, Eachanari, Coimbatore – sparklers, flower pots, rockets, gift boxes and more, with indicative prices. Purchases are made in person at the shop.' });
   return (
     <>
       <PageHeader

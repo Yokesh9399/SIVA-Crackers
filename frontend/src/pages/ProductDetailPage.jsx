@@ -39,7 +39,23 @@ export default function ProductDetailPage() {
   const product = useAsync(() => productService.getBySlug(slug), [slug]);
   const related = useAsync(() => productService.getRelated(slug, 4), [slug]);
   const p = product.loading ? null : product.data;
-  useDocumentTitle(p?.name);
+  useDocumentTitle(p?.name, {
+    description: p
+      ? `${p.name} (${p.category.name}, ${p.brand.name}) – indicative price ₹${p.price}. Details and safety information; buy in person at SIVA Crackers, Eachanari, Coimbatore.`
+      : undefined,
+    image: p?.images?.[0]?.url ?? p?.imageUrl ?? undefined,
+    jsonLd: p
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Products', item: `${window.location.origin}/products` },
+            { '@type': 'ListItem', position: 2, name: p.category.name, item: `${window.location.origin}/categories/${p.category.slug}` },
+            { '@type': 'ListItem', position: 3, name: p.name },
+          ],
+        }
+      : undefined,
+  });
 
   if (product.loading) return <PageLoader />;
   if (product.error?.status === 404) return <NotFoundPage />;
@@ -141,7 +157,7 @@ export default function ProductDetailPage() {
           <ul className="mt-4 space-y-2.5">
             {p.safetyNotes.map((note) => (
               <li key={note} className="flex gap-2.5 text-sm text-slate-700">
-                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-orange-500" aria-hidden="true" />
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden="true" />
                 {note}
               </li>
             ))}

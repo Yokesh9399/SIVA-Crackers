@@ -127,7 +127,7 @@ export default function PriceFilter({ minPrice, maxPrice, range, onApply, idPref
               aria-pressed={active}
               onClick={() => onApply({ minPrice: p.min, maxPrice: p.max })}
               className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition ${
-                active ? 'bg-orange-500 text-white ring-orange-500' : 'bg-white text-slate-600 ring-slate-200 hover:ring-orange-400'
+                active ? 'bg-orange-600 text-white ring-orange-500' : 'bg-white text-slate-600 ring-slate-200 hover:ring-orange-400'
               }`}
             >
               {p.label}

@@ -12,7 +12,7 @@ import { brandService } from '../services/catalogService.js';
 
 /** /brands – every brand once (no duplicates), linking to its products. */
 export default function BrandsPage() {
-  useDocumentTitle('Brands');
+  useDocumentTitle('Brands', { description: 'Fireworks brands available at SIVA Crackers, Eachanari, Coimbatore. Browse each brand’s products and indicative prices.' });
   const brands = useAsync(() => brandService.getAll(), []);
 
   return (
@@ -40,9 +40,9 @@ export default function BrandsPage() {
                     <span className="min-w-0 truncate font-display font-semibold text-navy-900">{brand.name}</span>
                     <DemoTag show={brand.isDemo} />
                   </span>
-                  <span className="mt-0.5 block text-sm text-slate-500">{brand.productCount} products</span>
+                  <span className="mt-0.5 block text-sm text-slate-500">{brand.productCount} {brand.productCount === 1 ? 'product' : 'products'}</span>
                 </span>
-                <ArrowRight className="size-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-orange-500" aria-hidden="true" />
+                <ArrowRight className="size-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden="true" />
               </Link>
             </Reveal>
           ))}

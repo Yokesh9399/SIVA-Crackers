@@ -21,7 +21,7 @@ const LABELS = { fullName: 'Name', email: 'Email', phone: 'Mobile number', passw
 
 /** /register – creates a customer account (the only kind of account anyone can create here). */
 export default function RegisterPage() {
-  useDocumentTitle('Create Account');
+  useDocumentTitle('Create Account', { noindex: true });
   const { status, register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

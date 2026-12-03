@@ -11,7 +11,7 @@ export default function PriceTag({ price, mrp, size = 'md' }) {
     <div className="flex flex-wrap items-baseline gap-x-2">
       <span className={`font-display font-bold text-navy-900 ${big ? 'text-3xl' : 'text-lg'}`}>
         {formatCurrency(price)}
-        <span className="align-super text-xs text-orange-500" title="Indicative price">
+        <span className="align-super text-xs text-orange-600" title="Indicative price">
           *
         </span>
       </span>

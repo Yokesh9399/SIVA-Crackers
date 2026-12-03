@@ -22,7 +22,7 @@ function matches(product, words) {
 
 /** /price-list – category-wise indicative prices, searchable and print-friendly. */
 export default function PriceListPage() {
-  useDocumentTitle('Price List');
+  useDocumentTitle('Price List', { description: 'Category-wise fireworks price list at SIVA Crackers, Eachanari, Coimbatore. Indicative prices – please confirm at the shop. Printable.' });
   const { settings } = useSettings();
   const isDemo = useDemoMode();
   const list = useAsync(() => productService.getPriceList(), []);

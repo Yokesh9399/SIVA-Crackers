@@ -71,7 +71,7 @@ export default function CatalogueView({ fixedCategory, fixedBrand }) {
           <div className="sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-base font-bold">
-                <SlidersHorizontal className="size-4 text-orange-500" aria-hidden="true" /> Filters
+                <SlidersHorizontal className="size-4 text-orange-600" aria-hidden="true" /> Filters
               </h2>
               {activeCount > 0 && (
                 <button type="button" onClick={clearAll} className="text-xs font-semibold text-orange-600 hover:underline">
@@ -99,7 +99,7 @@ export default function CatalogueView({ fixedCategory, fixedBrand }) {
                 <SlidersHorizontal className="size-4" aria-hidden="true" />
                 Filters
                 {activeCount > 0 && (
-                  <span className="grid size-5 place-items-center rounded-full bg-orange-500 text-[0.65rem] font-bold text-white">
+                  <span className="grid size-5 place-items-center rounded-full bg-orange-600 text-[0.65rem] font-bold text-white">
                     {activeCount}
                   </span>
                 )}
@@ -172,6 +172,8 @@ export default function CatalogueView({ fixedCategory, fixedBrand }) {
                 onAction={clearAll}
               />
             ) : (
+              <>
+              <h2 className="sr-only">Products</h2>
               <ul
                 className={`grid grid-cols-2 gap-3 transition-opacity sm:gap-5 md:grid-cols-3 xl:grid-cols-4 ${
                   products.loading ? 'opacity-60' : ''
@@ -183,6 +185,7 @@ export default function CatalogueView({ fixedCategory, fixedBrand }) {
                   </li>
                 ))}
               </ul>
+              </>
             )}
           </div>
 
@@ -195,7 +198,7 @@ export default function CatalogueView({ fixedCategory, fixedBrand }) {
           {/* Disclaimers */}
           <div className="mt-10 space-y-1.5 rounded-2xl bg-white/70 p-4 text-xs text-slate-500 ring-1 ring-slate-200/70">
             <p>
-              <span className="text-orange-500">*</span>{' '}
+              <span className="text-orange-600">*</span>{' '}
               {settings?.priceDisclaimer ?? 'Prices shown are indicative only and may change without notice.'}
             </p>
             <p>This catalogue is for information only. Products are not sold, booked or delivered online. Please visit our shop to purchase.</p>

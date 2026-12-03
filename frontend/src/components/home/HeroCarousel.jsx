@@ -28,7 +28,8 @@ export default function HeroCarousel({ banners, loading }) {
 
   if (loading || !count) {
     return (
-      <section className="bg-navy-900">
+      // Same height as the loaded carousel, so nothing below it jumps when the slides arrive.
+      <section className="grid min-h-[26rem] items-center bg-navy-900 sm:min-h-[30rem] lg:min-h-[34rem]">
         <div className="container-page py-16 sm:py-24">
           <Skeleton className="h-6 w-40 bg-white/10" />
           <Skeleton className="mt-4 h-12 w-3/4 max-w-xl bg-white/10" />
@@ -111,16 +112,19 @@ export default function HeroCarousel({ banners, loading }) {
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>
-          <div className="absolute inset-x-0 bottom-16 z-[2] flex justify-center gap-2 sm:bottom-20">
+          <div className="absolute inset-x-0 bottom-16 z-[2] flex justify-center gap-1 sm:bottom-20">
             {banners.map((slide, i) => (
               <button
                 key={slide.id}
                 type="button"
                 onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-gold-400' : 'w-2 bg-white/40 hover:bg-white/70'}`}
+                className="group grid h-6 min-w-6 place-items-center"
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={i === index}
-              />
+              >
+                {/* 24px touch target around the small dot (WCAG 2.5.8) */}
+                <span className={`block h-2 rounded-full transition-all ${i === index ? 'w-8 bg-gold-400' : 'w-2 bg-white/40 group-hover:bg-white/70'}`} />
+              </button>
             ))}
           </div>
         </>

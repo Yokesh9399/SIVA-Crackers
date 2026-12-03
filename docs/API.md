@@ -1,6 +1,6 @@
 # SIVA Crackers – REST API reference
 
-Every endpoint in this file exists in `backend/src/main/java` (103 endpoints: 101 under `/api`, plus `/uploads/**` and the health check). Base URL in development: `http://localhost:8081` (the website at `http://localhost:5173` forwards `/api` and `/uploads` to it). A Postman collection is in [`docs/postman/`](postman/).
+Every endpoint in this file exists in `backend/src/main/java` (105 endpoints: 101 under `/api`, `/robots.txt`, `/sitemap.xml`, plus `/uploads/**` and the health check). Base URL in development: `http://localhost:8081` (the website at `http://localhost:5173` forwards `/api` and `/uploads` to it). A Postman collection is in [`docs/postman/`](postman/).
 
 The public website is information-only. There are **no** public order, cart, checkout, online payment, booking or reservation endpoints. In-store billing (section 7a) exists only inside the protected admin: staff record sales made in person at the shop counter. There is no payment gateway, no payment link and no card or UPI details are collected.
 
@@ -39,6 +39,8 @@ The public website is information-only. There are **no** public order, cart, che
 | Method | Path | Auth | Purpose / response |
 |---|---|---|---|
 | GET | `/api/health` | none | `{"status":"UP"}` |
+| GET | `/robots.txt` | none | Phase 7. `text/plain`: allows the website, disallows `/admin`, `/account`, `/login`, `/register`, `/estimate`, `/api/`; `Sitemap:` line. Cached 1 h |
+| GET | `/sitemap.xml` | none | Phase 7. XML sitemap: public pages + active categories, active brands and website-visible products (`lastmod`). Absolute URLs from `APP_PUBLIC_SITE_URL`, otherwise the request host (validated). Cached 1 h |
 
 ## 3. Public catalogue (no login)
 

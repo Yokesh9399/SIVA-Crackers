@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 export default function NotFoundPage() {
-  useEffect(() => {
-    document.title = 'Page not found | SIVA Crackers';
-  }, []);
+  // Not a real page: keep it out of search results (the server cannot send 404 for app routes)
+  useDocumentTitle('Page not found', { noindex: true });
 
   return (
     <section className="container-page flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">

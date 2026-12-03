@@ -24,7 +24,7 @@ export default function AdminRoute() {
     return (
       <main className="grid min-h-dvh place-items-center bg-slate-50 p-4">
         <div className="admin-card max-w-md p-8 text-center">
-          <ShieldAlert className="mx-auto size-10 text-orange-500" aria-hidden="true" />
+          <ShieldAlert className="mx-auto size-10 text-orange-600" aria-hidden="true" />
           <h1 className="mt-4 text-xl font-bold">No access to the admin dashboard</h1>
           <p className="mt-2 text-sm text-slate-600">
             You are logged in as {user.fullName}, a website customer account. The admin is for shop staff only.

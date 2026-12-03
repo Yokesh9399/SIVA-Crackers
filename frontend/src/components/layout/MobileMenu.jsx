@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink } from 'react-router-dom';
 import { ChevronRight, X } from 'lucide-react';
 import Logo from './Logo.jsx';
 import { NAV_LINKS } from '../../utils/constants.js';
 import { useAsync } from '../../hooks/useAsync.js';
+import { useDialogFocus } from '../../hooks/useDialogFocus.js';
 import { brandService, categoryService } from '../../services/catalogService.js';
 
 const TABS = ['Menu', 'Categories', 'Brands'];
@@ -12,21 +13,13 @@ const TABS = ['Menu', 'Categories', 'Brands'];
 /** Slide-in drawer for phones/tablets with Menu, Categories and Brands tabs. */
 export default function MobileMenu({ open, onClose }) {
   const [tab, setTab] = useState('Menu');
+  const panel = useRef(null);
+  const closeButton = useRef(null);
   const categories = useAsync(() => categoryService.getAll(), []);
   const brands = useAsync(() => brandService.getAll(), []);
 
-  // Close with Escape and stop the page behind from scrolling while open.
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = previous;
-    };
-  }, [open, onClose]);
+  // Focus moves into the menu, Tab stays inside, Escape closes, focus returns to the opener.
+  useDialogFocus(open, panel, onClose, closeButton);
 
   const list = tab === 'Categories' ? categories : brands;
   const basePath = tab === 'Categories' ? '/categories' : '/brands';
@@ -40,6 +33,7 @@ export default function MobileMenu({ open, onClose }) {
         onClick={onClose}
       />
       <aside
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
@@ -49,7 +43,7 @@ export default function MobileMenu({ open, onClose }) {
       >
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
           <Logo />
-          <button type="button" onClick={onClose} className="rounded-lg p-2 text-white hover:bg-white/10" aria-label="Close menu">
+          <button ref={closeButton} type="button" onClick={onClose} className="rounded-lg p-2 text-white hover:bg-white/10" aria-label="Close menu">
             <X className="size-6" aria-hidden="true" />
           </button>
         </div>

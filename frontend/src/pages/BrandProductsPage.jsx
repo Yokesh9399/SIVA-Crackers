@@ -15,7 +15,7 @@ export default function BrandProductsPage() {
   const { slug } = useParams();
   const brands = useAsync(() => brandService.getAll(), []);
   const brand = brands.data?.find((b) => b.slug === slug);
-  useDocumentTitle(brand?.name);
+  useDocumentTitle(brand?.name, { description: brand ? `${brand.name} fireworks at SIVA Crackers, Eachanari, Coimbatore – browse products and indicative prices.` : undefined });
 
   if (brands.loading && !brands.data) return <PageLoader />;
   if (brands.error) return <ErrorState message="Could not load this brand." onRetry={brands.retry} />;

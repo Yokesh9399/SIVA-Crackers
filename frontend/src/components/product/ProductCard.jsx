@@ -39,7 +39,7 @@ export default function ProductCard({ product }) {
           />
         )}
         {discount && (
-          <span className="absolute top-3 left-3 rounded-full bg-orange-500 px-2.5 py-1 text-[0.7rem] font-bold text-white shadow">
+          <span className="absolute top-3 left-3 rounded-full bg-orange-600 px-2.5 py-1 text-[0.7rem] font-bold text-white shadow">
             {discount}% off MRP
           </span>
         )}

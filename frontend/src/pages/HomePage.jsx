@@ -8,6 +8,7 @@ import AboutBlock from '../components/home/AboutBlock.jsx';
 import SafetyBlock from '../components/home/SafetyBlock.jsx';
 import ContactBlock from '../components/home/ContactBlock.jsx';
 import { useAsync } from '../hooks/useAsync.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSettings } from '../hooks/useSettings.js';
 import { productService } from '../services/productService.js';
 import { brandService, categoryService } from '../services/catalogService.js';
@@ -15,6 +16,27 @@ import { settingsService } from '../services/settingsService.js';
 
 export default function HomePage() {
   const { settings } = useSettings();
+  // Structured data uses only details saved in Business Settings – nothing is invented.
+  useDocumentTitle('', {
+    jsonLd: settings
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Store',
+          name: settings.shopName || 'SIVA Crackers',
+          url: window.location.origin,
+          address: {
+            '@type': 'PostalAddress',
+            ...(settings.addressLine1 && { streetAddress: settings.addressLine1 }),
+            ...(settings.area && { addressLocality: [settings.area, settings.city].filter(Boolean).join(', ') }),
+            ...(settings.state && { addressRegion: settings.state }),
+            ...(settings.pincode && { postalCode: settings.pincode }),
+            addressCountry: 'IN',
+          },
+          ...(settings.phone && { telephone: `+91${settings.phone}` }),
+          ...(settings.email && { email: settings.email }),
+        }
+      : undefined,
+  });
   const banners = useAsync(() => settingsService.getBanners(), []);
   const categories = useAsync(() => categoryService.getAll(), []);
   const featured = useAsync(() => productService.getFeatured(8), []);
@@ -62,7 +84,7 @@ export default function HomePage() {
 
       {settings?.priceDisclaimer && (
         <p className="container-page -mt-8 pb-10 text-xs text-slate-500">
-          <span className="text-orange-500">*</span> {settings.priceDisclaimer}
+          <span className="text-orange-600">*</span> {settings.priceDisclaimer}
         </p>
       )}
 

@@ -43,7 +43,7 @@ Logged in as the test OWNER on the production build:
 
 ## 4. Security tests
 
-See [SECURITY_AUDIT.md](SECURITY_AUDIT.md). All automated security tests pass (authentication, lockout, CSRF, role matrix, uploads, sessions, logout invalidation, robots/sitemap injection). Maven CVE scan: **NOT VERIFIED**.
+See [SECURITY_AUDIT.md](SECURITY_AUDIT.md). All automated security tests pass (authentication, lockout, CSRF, role matrix, uploads, sessions, logout invalidation, robots/sitemap injection). Dependency scans (3 Dec 2026): Maven 143 dependencies – 0 known vulnerabilities (OSV); `npm audit` 0 after updating the development-only `cross-spawn`.
 
 ## 5. Lighthouse
 
@@ -78,7 +78,6 @@ No critical issues were found. Phase 5/6 browser verification had already fixed 
 
 ## 8. Not verified
 
-- Maven dependency CVE scan (needs the NVD database).
 - Real print preview of the price list / estimate list / PDFs (print dialog not opened; PDF text verified).
 - Lighthouse on the real hosting (Phase 8) – local production preview only.
 - Waiting 60 minutes for session expiry (covered by automated tests).

@@ -29,10 +29,10 @@ Scope: Spring Boot backend, React frontend, MySQL schema, dependencies. Method: 
 
 | Check | Result |
 |---|---|
-| `npm audit` (frontend) | **0 vulnerabilities** (27 Nov 2026) |
+| `npm audit` (frontend) | **0 vulnerabilities** (27 Nov 2026). Re-checked 3 Dec 2026: a new advisory for `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, critical, command injection on Windows) – used only by ESLint (development), not in the website build; updated to 7.1.2 with `npm audit fix` (lock file only) → **0 vulnerabilities**, tests/lint/build pass |
 | npm updates available | patch/minor only (lucide-react 1.81, react-router-dom 7.18.7, vite 8.4, vitest 5.1.2) – not required; can be applied with a test run |
 | Maven updates available | Spring Boot 4.1.3 → 4.2.0 (minor), OpenPDF 2.4 → 3.0 (major, package changes), Flyway 12 → 13 (major) – **not upgraded**: no known vulnerability points at the current versions and the major upgrades need code/compatibility work |
-| Maven known-vulnerability (CVE) scan | **NOT VERIFIED** – needs the OWASP Dependency-Check NVD database (large download / API key). Recommended before go-live (Phase 8) or via GitHub Dependabot |
+| Maven known-vulnerability (CVE) scan | **0 known vulnerabilities** (3 Dec 2026): all 143 resolved dependencies (`mvn dependency:list`, every scope) checked against the OSV database (osv.dev, which includes GitHub advisories and NVD CVEs). Control check: the same scan flags `log4j-core` 2.14.1 with CVE-2021-44228, so the method detects real issues. Repeat before go-live (Phase 8) and keep Dependabot on |
 
 ## Recommendations for deployment (Phase 8)
 

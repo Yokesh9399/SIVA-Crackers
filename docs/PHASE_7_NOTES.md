@@ -8,7 +8,8 @@ Base: commit `109b3c7`. All destructive testing used the **test database** `siva
 |---|---|
 | Backend `run-integration-tests.ps1` | 185 / 185 (58 unit/web + 127 MySQL) |
 | Frontend `npm test` | 65 / 65 |
-| `npm audit` | 0 vulnerabilities |
+| `npm audit` | 0 vulnerabilities (`cross-spawn` updated 3 Dec 2026) |
+| Maven CVE scan (OSV, 143 dependencies) | 0 known vulnerabilities |
 | Main JS bundle | 329 KB (104 KB gzip); all pages except Home and the admin are lazy-loaded |
 
 Lighthouse 12.8.2, mobile profile (simulated slow 4G + 4× CPU), production build (`vite preview`) + backend on the test database:
